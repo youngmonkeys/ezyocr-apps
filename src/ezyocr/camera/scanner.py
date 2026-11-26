@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 
 REOPEN_DELAY_SECONDS = 3.0
 PREVIEW_INTERVAL_SECONDS = 0.3
+MOTION_LOG_INTERVAL_SECONDS = 1.0
 FLIP_CODES = {"horizontal": 1, "vertical": 0, "both": -1}
 
 
@@ -87,6 +88,7 @@ class CameraScanner:
         reported = False
         seen_motion = False
         last_preview = 0.0
+        last_motion_log = 0.0
         while not self._stop.is_set():
             ok, frame = capture.read()
             if not ok:
@@ -106,9 +108,17 @@ class CameraScanner:
                 captured = True
                 continue
             gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
-            moving = previous is not None and cv2.absdiff(gray, previous).mean() > self._settings.motion_threshold
+            motion = cv2.absdiff(gray, previous).mean() if previous is not None else 0.0
+            moving = motion > self._settings.motion_threshold
             previous = gray
             now = time.monotonic()
+            if now - last_motion_log >= MOTION_LOG_INTERVAL_SECONDS and logger.isEnabledFor(logging.DEBUG):
+                last_motion_log = now
+                logger.debug(
+                    "Motion %.2f (threshold %.2f) still_ms=%.0f captured=%s",
+                    motion, self._settings.motion_threshold,
+                    (now - still_since) * 1000 if still_since else 0, captured,
+                )
             if moving:
                 still_since = now
                 captured = False

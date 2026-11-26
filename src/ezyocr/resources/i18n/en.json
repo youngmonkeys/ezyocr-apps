@@ -162,6 +162,7 @@
   "camera.field_elapsed": "Time",
   "camera.field_image": "Image",
   "camera.field_ocr_texts": "OCR text",
+  "camera.field_captured_at": "Scanned at",
   "camera.processing": "Recognizing…",
   "camera.no_code": "No code found. OCR read: ",
   "camera.no_text": "No text found",

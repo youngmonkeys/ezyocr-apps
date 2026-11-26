@@ -162,6 +162,7 @@
   "camera.field_elapsed": "耗时",
   "camera.field_image": "图片",
   "camera.field_ocr_texts": "OCR 文字",
+  "camera.field_captured_at": "扫描时间",
   "camera.processing": "正在识别…",
   "camera.no_code": "未找到单号。OCR 读到：",
   "camera.no_text": "未读到任何文字",

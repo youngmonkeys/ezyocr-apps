@@ -152,7 +152,19 @@
     dl.append(dt, dd);
   }
 
+  function formatCapturedAt(value) {
+    const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2}:\d{2})(?:\.\d+)?(Z|[+-]\d{2}:\d{2})$/.exec(value || "");
+    if (!m) return value;
+    return `${m[1]} ${m[2]} (UTC${m[3] === "Z" ? "+00:00" : m[3]})`;
+  }
+
+  const shownTrackingNumbers = new Set();
+
   function showResult(r) {
+    if (r.tracking_number) {
+      if (shownTrackingNumbers.has(r.tracking_number)) return;
+      shownTrackingNumbers.add(r.tracking_number);
+    }
     const empty = results.querySelector(".empty");
     if (empty) empty.remove();
     const card = document.createElement("div");
@@ -162,13 +174,14 @@
     tracking.textContent = r.tracking_number || t("camera.no_tracking");
     const dl = document.createElement("dl");
     addRow(dl, t("camera.field_customer"), r.customer_code);
+    addRow(dl, t("camera.field_image"), r.image_id);
+    addRow(dl, t("camera.field_ocr_texts"), (r.ocr_texts || []).join(" | "));
     addRow(dl, t("camera.field_candidates"), (r.customer_candidates || []).join(", "));
     addRow(dl, t("camera.field_carrier"), r.carrier);
     addRow(dl, t("camera.field_tracking_source"), r.tracking_source);
     addRow(dl, t("camera.field_master"), r.master_tracking_number);
     addRow(dl, t("camera.field_elapsed"), r.elapsed_ms + " ms");
-    addRow(dl, t("camera.field_image"), r.image_id);
-    addRow(dl, t("camera.field_ocr_texts"), (r.ocr_texts || []).join(" | "));
+    addRow(dl, t("camera.field_captured_at"), formatCapturedAt(r.captured_at));
     card.append(tracking, dl);
     results.prepend(card);
   }

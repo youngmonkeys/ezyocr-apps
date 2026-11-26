@@ -162,6 +162,7 @@
   "camera.field_elapsed": "Thời gian",
   "camera.field_image": "Ảnh",
   "camera.field_ocr_texts": "Chữ OCR",
+  "camera.field_captured_at": "Thời gian quét",
   "camera.processing": "Đang nhận diện…",
   "camera.no_code": "Không thấy mã. OCR đọc được: ",
   "camera.no_text": "Không thấy chữ nào",
